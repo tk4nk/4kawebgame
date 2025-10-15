@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Пятерочка - Рабочий день</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="backgroundMusic" loop>
+        <source src="assets/audio/background.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div id="startScreen" class="screen active">
+        <div class="start-container">
+            <div class="logo">
+                <div class="logo-icon">🛒</div>
+                <h1>ЧЕТВЁРОЧКА</h1>
+                <div class="subtitle">ебаное дерьмище</div>
+            </div>
+            <div class="start-content">
+                <p class="welcome-text">Готов ебашить как раб?</p>
+                <button id="startBtn" class="modern-btn primary">
+                    НАЧАТЬ
+                </button>
+                <div class="music-control">
+                    <button id="musicToggle" class="modern-btn secondary">
+                        <span class="btn-icon">🔇</span>
+                        ВЫКЛЮЧИТЬ МУЗЫКУ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <main class="game-main">
+            <canvas id="gameCanvas"></canvas> <!-- Убрал фиксированные width/height, JS установит -->
+            <div id="gameUI" class="game-ui"></div>
+        </main>
+        <div class="game-header">
+            <div class="header-left">
+                <div class="job-badge" id="jobTitle">
+                    <span class="job-icon">💼</span>
+                    <span class="job-text">Загрузка...</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <div class="stat-label">ВРЕМЯ</div>
+                        <div class="stat-value" id="timer">60</div>
+                    </div>
+                </div>
+                <div class="stat-card accent">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-label">ЗАРПЛАТА</div>
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultScreen" class="screen">
+        <div class="result-container">
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-icon">🎉</div>
+                    <h2>СМЕНА ЗАВЕРШЕНА!</h2>
+                </div>
+                <div class="result-content">
+                    <div class="result-item">
+                        <span class="result-label">Должность:</span>
+                        <span class="result-value" id="finalJob">Кассир</span>
+                    </div>
+                    <div class="result-item highlight">
+                        <span class="result-label">Заработано:</span>
+                        <span class="result-value" id="finalScore">0 ₽</span>
+                    </div>
+                </div>
+                <button id="restartBtn" class="modern-btn primary large">
+                    <span class="btn-icon">🔄</span>
+                    НОВАЯ СМЕНА
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
